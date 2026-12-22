@@ -234,3 +234,15 @@ export function getStats(trades, offers, values, costs, settings) {
     taxes: quantity * settings.tax,
   };
 }
+
+// ===== PURE: POPULATION =====
+
+/**
+ * Ajuste la liste des prix demandés quand le nombre de vendeurs change.
+ * @pure
+ */
+export function resizeState(state, settings) {
+  const fresh = createMarket(settings, state.seed);
+  const asks = fresh.asks.map((ask, i) => state.asks[i] ?? ask);
+  return { ...state, asks };
+}
